@@ -248,6 +248,11 @@
 
 
             <li>
+              <p>Let <var>options</var> be the method's first argument.</p>
+            </li>
+
+
+            <li>
               <p>Let <var>controller</var> be
               <var>options</var>.<code>controller</code> if present, or
               <code>null</code> otherwise.</p>
@@ -286,11 +291,6 @@
 
 
             <li>
-              <p>Let <var>options</var> be the method's first argument.</p>
-            </li>
-
-
-            <li>
               <p>Let <var>constraints</var> be
               <code>[</code><var>options</var>.<code>audio</code>,
               <var>options</var>.<code>video</code><code>]</code>.</p>
@@ -298,7 +298,7 @@
 
 
             <li>
-              <p>If <code>constraints.video</code> is <code>false</code>,
+              <p>If <var>options</var>.<code>video</code> is <code>false</code>,
               return a promise [=reject|rejected=] with a newly
               [=exception/created=] {{TypeError}}.</p>
             </li>
