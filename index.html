@@ -248,6 +248,11 @@
 
 
             <li>
+              <p>Let <var>options</var> be the method's first argument.</p>
+            </li>
+
+
+            <li>
               <p>Let <var>controller</var> be
               <var>options</var>.<code>controller</code> if present, or
               <code>null</code> otherwise.</p>
@@ -286,28 +291,23 @@
 
 
             <li>
-              <p>Let <var>options</var> be the method's first argument.</p>
+              <p>Let <var>constraints</var> be the [=ordered map=] «[
+              "<code>audio</code>" → <var>options</var>.<code>audio</code>,
+              "<code>video</code>" → <var>options</var>.<code>video</code> ]».</p>
             </li>
 
 
             <li>
-              <p>Let <var>constraints</var> be
-              <code>[</code><var>options</var>.<code>audio</code>,
-              <var>options</var>.<code>video</code><code>]</code>.</p>
-            </li>
-
-
-            <li>
-              <p>If <code>constraints.video</code> is <code>false</code>,
+              <p>If <var>options</var>.<code>video</code> is <code>false</code>,
               return a promise [=reject|rejected=] with a newly
               [=exception/created=] {{TypeError}}.</p>
             </li>
 
 
             <li>
-              <p>For each [= map/exist | existing =] member in
-              <var>constraints</var> whose value, <var>CS</var>, is a
-              dictionary, run the following steps:</p>
+              <p>[=map/for each|For each=] <var>type</var> → <var>CS</var> of
+              <var>constraints</var>, if <var>CS</var> is a dictionary, run the
+              following steps:</p>
 
 
               <ol>
@@ -347,9 +347,9 @@
 
 
             <li>
-              <p>Let <var>requestedMediaTypes</var> be the set of media types
-              in <var>constraints</var> with either a dictionary value or a
-              value of <code>true</code>.</p>
+              <p>Let <var>requestedMediaTypes</var> be the set of keys in
+              <var>constraints</var> whose corresponding values are dictionaries
+              or <code>true</code>.</p>
             </li>
 
 
@@ -423,9 +423,9 @@
 
 
                   <p>The provided media MUST include at most one audio track.
-                  This audio track MUST NOT be included if audio was not
-                  specified in <var>requestedMediaTypes</var>, or if it was
-                  specified as <code>false</code>.</p>
+                  This audio track MUST NOT be included if
+                  <var>requestedMediaTypes</var> does not contain
+                  "<code>audio</code>".</p>
 
 
                   <p>The devices chosen MUST be the ones determined by the
